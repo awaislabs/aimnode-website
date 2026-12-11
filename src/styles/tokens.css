@@ -1,0 +1,26 @@
+/*
+ * Design tokens. Semantic names only, so components never reference raw colours.
+ * Values are neutral placeholders until the brand design system is defined:
+ * change them here and every component follows.
+ */
+:root {
+  --token-bg: #ffffff;
+  --token-fg: #0a0a0a;
+  --token-muted-fg: #525252;
+  --token-border: #e5e5e5;
+  --token-accent: #0a0a0a;
+  --token-accent-fg: #ffffff;
+  --token-focus-ring: #2563eb;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --token-bg: #0a0a0a;
+    --token-fg: #fafafa;
+    --token-muted-fg: #a3a3a3;
+    --token-border: #262626;
+    --token-accent: #fafafa;
+    --token-accent-fg: #0a0a0a;
+    --token-focus-ring: #60a5fa;
+  }
+}

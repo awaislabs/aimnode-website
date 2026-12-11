@@ -1,0 +1,36 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+/* Expose tokens as Tailwind utilities, e.g. `bg-background`, `text-muted-foreground`. */
+@theme inline {
+  --color-background: var(--token-bg);
+  --color-foreground: var(--token-fg);
+  --color-muted-foreground: var(--token-muted-fg);
+  --color-border: var(--token-border);
+  --color-accent: var(--token-accent);
+  --color-accent-foreground: var(--token-accent-fg);
+  --color-focus-ring: var(--token-focus-ring);
+  --font-sans: var(--font-sans-family), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-mono-family), ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    color-scheme: light dark;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-focus-ring;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+}
